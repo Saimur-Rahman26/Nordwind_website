@@ -735,3 +735,6 @@ body {
 .fade-in {
     animation: fadeInUp 0.8s ease;
 }
+/* Student concept notes */
+.concept-note, .hero-content p.concept-note { font-size: 0.95rem; margin-bottom: 1.5rem; opacity: 0.85; margin-top: 0.75rem; }
+.concept-note.dark { opacity: 1; background: #f1f5f9; border-left: 3px solid #2ecc71; padding: 0.6rem 0.8rem; border-radius: 4px; color: #334155; }

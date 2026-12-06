@@ -43,22 +43,21 @@ window.addEventListener('scroll', () => {
     }
 });
 
-// Animated counters for impact section
+// Animated counters for impact section (runs once, counts up to each target)
+let countersDone = false;
 const animateCounters = () => {
-    const counters = document.querySelectorAll('.stat-number');
-    const speed = 200;
-    
-    counters.forEach(counter => {
+    if (countersDone) return;
+    countersDone = true;
+    document.querySelectorAll('.stat-number').forEach(counter => {
         const target = +counter.getAttribute('data-target');
-        const count = +counter.innerText;
-        const inc = target / speed;
-        
-        if (count < target) {
-            counter.innerText = Math.ceil(count + inc);
-            setTimeout(animateCounters, 20);
-        } else {
-            counter.innerText = target;
-        }
+        const steps = 60;
+        let step = 0;
+        counter.innerText = 0;
+        const timer = setInterval(() => {
+            step++;
+            counter.innerText = Math.round(target * step / steps);
+            if (step >= steps) { counter.innerText = target; clearInterval(timer); }
+        }, 20);
     });
 };
 
@@ -79,7 +78,7 @@ const observer = new IntersectionObserver((entries) => {
 }, observerOptions);
 
 // Observe elements
-document.querySelectorAll('.stat-card, .service-card, .customer-card').forEach(el => {
+document.querySelectorAll('.impact-stats, .stat-card, .service-card, .customer-card').forEach(el => {
     observer.observe(el);
 });
 
@@ -97,7 +96,7 @@ if (contactForm) {
         console.log('Form submitted:', data);
         
         // Show success message
-        alert('Thank you for your message! We will contact you soon for a site assessment.');
+        alert('This is a demo form in a student concept project, so no message was sent. For questions about the project, email saimur11750@gmail.com.');
         
         // Reset form
         contactForm.reset();
